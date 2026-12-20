@@ -2271,30 +2271,111 @@
             z-index: 9997;
             display: none;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.05rem;
+            gap: 0.55rem;
+            padding: 0.7rem 1.15rem;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            background: rgba(15, 39, 68, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            color: #ffffff;
-            font-size: 0.82rem;
-            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.84rem;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
-            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(56, 189, 248, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            animation: feedback-pulse 4s ease-in-out infinite;
+        }
+        .feedback-icon-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .feedback-fab svg {
+            color: #0284c7;
+            transform-origin: center;
+            animation: feedback-icon-nudge 5.5s ease-in-out infinite;
+        }
+        .feedback-live-dot {
+            position: absolute;
+            top: -2px;
+            right: -3px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            border: 1.5px solid #ffffff;
+        }
+        .feedback-live-dot::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.7);
+            animation: feedback-dot-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes feedback-icon-nudge {
+            0%, 84%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            88% {
+                transform: scale(1.14) rotate(-8deg);
+            }
+            92% {
+                transform: scale(1.14) rotate(7deg);
+            }
+            96% {
+                transform: scale(1.06) rotate(-3deg);
+            }
+        }
+        @keyframes feedback-dot-ping {
+            0% {
+                transform: scale(1);
+                opacity: 0.85;
+            }
+            75%, 100% {
+                transform: scale(2.4);
+                opacity: 0;
+            }
+        }
+        .feedback-fab::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.22), transparent);
+            transform: skewX(-22deg);
+            animation: feedback-shine 5s ease-in-out infinite;
+            pointer-events: none;
         }
         .feedback-fab.visible {
             display: inline-flex;
         }
         .feedback-fab:hover {
-            transform: translateY(-2px);
-            background: rgba(30, 60, 114, 0.96);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+            transform: translateY(-2px) scale(1.02);
+            background: #f8fafc;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
         }
         .feedback-fab:active {
-            transform: translateY(0);
+            transform: translateY(0) scale(0.99);
+        }
+        @keyframes feedback-pulse {
+            0%, 100% {
+                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(56, 189, 248, 0.45);
+            }
+            60% {
+                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 0 10px rgba(56, 189, 248, 0);
+            }
+        }
+        @keyframes feedback-shine {
+            0%, 72% {
+                left: -120%;
+            }
+            100% {
+                left: 160%;
+            }
         }
         .feedback-type-group {
             display: grid;
@@ -7754,7 +7835,10 @@ function showSchoolManagementView() {
 
     <!-- Ana Sayfa Sag Alt Geri Bildirim Butonu -->
     <button type="button" id="feedback-fab" class="feedback-fab" onclick="openFeedbackModal()" title="Hata veya Öneri Bildir" aria-label="Hata veya Öneri Bildir">
-        <i data-lucide="message-square-plus" size="17"></i>
+        <span class="feedback-icon-wrap">
+            <i data-lucide="message-square-plus" size="17"></i>
+            <span class="feedback-live-dot" aria-hidden="true"></span>
+        </span>
         <span>Hata / Öneri Bildir</span>
     </button>
 
@@ -7790,13 +7874,13 @@ function showSchoolManagementView() {
                 </div>
 
                 <div>
-                    <label for="feedback-name" style="font-size:0.78rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.35rem;">Ad Soyad / İletişim <span style="font-weight:400; opacity:0.8;">(isteğe bağlı)</span></label>
-                    <input type="text" id="feedback-name" class="input-field" maxlength="120" placeholder="Örn. Ahmet Yılmaz (isteğe bağlı)" style="width:100%; height:42px; border-radius:var(--radius-md); font-size:0.86rem; padding:0 0.75rem; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
+                    <label for="feedback-name" style="font-size:0.78rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.35rem;">Ad Soyad / İletişim <span style="font-weight:600; color:#ef4444;">(isteğe bağlı)</span></label>
+                    <input type="text" id="feedback-name" class="input-field" maxlength="120" style="width:100%; height:42px; border-radius:var(--radius-md); font-size:0.86rem; padding:0 0.75rem; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
                 </div>
 
                 <div>
                     <label for="feedback-message" style="font-size:0.78rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.35rem;">Mesajınız</label>
-                    <textarea id="feedback-message" rows="4" maxlength="2000" placeholder="Hatanın nerede oluştuğunu veya önerinizi kısaca yazın..." style="width:100%; border-radius:var(--radius-md); font-size:0.86rem; padding:0.65rem 0.75rem; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary); resize:vertical; font-family:inherit; line-height:1.45;"></textarea>
+                    <textarea id="feedback-message" rows="4" maxlength="2000" placeholder="Hatanın nerede oluştuğunu veya önerinizi lütfen detaylı olacak şekilde yazınız." style="width:100%; border-radius:var(--radius-md); font-size:0.86rem; padding:0.65rem 0.75rem; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary); resize:vertical; font-family:inherit; line-height:1.45;"></textarea>
                 </div>
 
                 <input type="text" id="feedback-website" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0; pointer-events:none;" aria-hidden="true">
