@@ -1005,6 +1005,11 @@
         .portal-card-disabled:hover::before {
             opacity: 0;
         }
+        .portal-card-disabled:hover .card-icon-wrapper {
+            background: var(--bg-page);
+            color: var(--accent-color);
+            border-color: var(--border-color);
+        }
 
         /* Password Modal */
         .modal {
@@ -2668,6 +2673,23 @@
                         </div>
                     </div>
 
+                    <!-- Deneme Radar Sistemi Kartı (Pasif - II. Dönem) -->
+                    <div class="portal-card portal-card-disabled" aria-disabled="true">
+                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:0.75rem;">
+                            <div class="card-icon-wrapper">
+                                <i data-lucide="radar" size="24"></i>
+                            </div>
+                            <span class="badge" style="background:rgba(239,68,68,0.1); color:#ef4444; border-color:rgba(239,68,68,0.28); white-space:nowrap;">Yakında - II. Dönem</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Deneme Radar Sistemi</h3>
+                            <p>Denemelerde üst üste düşüş yaşayan öğrencileri tespit eder. Öğrenciye zamanında rehberlik desteği verilmesi amacıyla bu sistem oluşturulacaktır.</p>
+                        </div>
+                        <div class="card-action">
+                            <i data-lucide="lock" size="15"></i> KAPALI
+                        </div>
+                    </div>
+
 
                 </div>
             </div>
@@ -2737,26 +2759,26 @@
                                 <thead>
                                     <tr>
                                         <th rowspan="2" style="vertical-align: middle;">Deneme Sınav Adı</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Türkçe</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Sosyal</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Matematik</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Geometri</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Fizik</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Kimya</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Biyoloji</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Genel Toplam</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Türkçe</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Sosyal</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Matematik</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Geometri</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Fizik</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Kimya</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Biyoloji</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Genel Toplam</th>
                                         <th rowspan="2" style="vertical-align: middle; text-align:center;">Puan</th>
                                         <th rowspan="2" style="vertical-align: middle; text-align:center;">Sıra</th>
                                     </tr>
                                     <tr class="subheader-row">
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
                                     </tr>
                                 </thead>
                                 <tbody id="student-dashboard-table-body">
@@ -2824,26 +2846,26 @@
                                     <tr>
                                         <th id="results-delete-header" rowspan="2" style="vertical-align: middle; text-align: center; width: 50px; display: none;">İşlem</th>
                                         <th rowspan="2" style="vertical-align: middle;">Deneme Sınav Adı</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Türkçe</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Sosyal</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Matematik</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Geometri</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Fizik</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Kimya</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Biyoloji</th>
-                                        <th colspan="4" style="text-align:center; border-bottom: 1px solid var(--border-color);">Genel Toplam</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Türkçe</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Sosyal</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Matematik</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Geometri</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Fizik</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Kimya</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Biyoloji</th>
+                                        <th colspan="3" style="text-align:center; border-bottom: 1px solid var(--border-color);">Genel Toplam</th>
                                         <th rowspan="2" style="vertical-align: middle; text-align:center;">Puan</th>
                                         <th rowspan="2" style="vertical-align: middle; text-align:center;">Sıra</th>
                                     </tr>
                                     <tr class="subheader-row">
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
-                                        <th>D</th><th>Y</th><th>B</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
+                                        <th>D</th><th>Y</th><th class="cell-net-header">N</th>
                                     </tr>
                                 </thead>
                                 <tbody id="results-table-body">
@@ -3164,15 +3186,22 @@
             </div>
 
             <!-- Yükleme Hata Durumu Geri Bildirimi -->
-            <div id="exam-excel-error-area" style="display:none; border:2px solid #ef4444; background:rgba(239,68,68,0.05); border-radius:var(--radius-lg); padding:2rem; text-align:center; margin-bottom:1.5rem; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; box-sizing:border-box;">
-                <div style="background:rgba(239,68,68,0.1); padding:0.75rem; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#ef4444;">
-                    <i data-lucide="alert-circle" style="width:36px; height:36px;"></i>
+            <div id="exam-excel-error-area" style="display:none; border:2px solid #ef4444; background:rgba(239,68,68,0.05); border-radius:var(--radius-lg); padding:1.75rem 1.5rem; text-align:center; margin-bottom:1.5rem; flex-direction:column; align-items:center; justify-content:center; gap:0.55rem; box-sizing:border-box;">
+                <div style="background:rgba(239,68,68,0.12); padding:0.75rem; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#ef4444;">
+                    <i data-lucide="alert-triangle" style="width:34px; height:34px;"></i>
                 </div>
-                <h4 style="margin:0; font-size:0.95rem; font-weight:700; color:#ef4444;">Uyumsuz Excel Formatı</h4>
-                <p id="exam-excel-error-message" style="margin:0.25rem 0 0 0; font-size:0.82rem; color:var(--text-secondary); line-height:1.5; max-width:400px; word-break:break-word;">Hata detayı burada görünecek.</p>
-                <button onclick="clearExamExcelFile()" style="margin-top:0.75rem; padding:0.5rem 1rem; background:none; border:1px solid #ef4444; color:#ef4444; border-radius:var(--radius-md); font-size:0.8rem; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:0.25rem; transition:all 0.2s;">
-                    <i data-lucide="refresh-cw" size="14"></i> Tekrar Dene / Başka Dosya Seç
-                </button>
+                <h4 style="margin:0; font-size:1rem; font-weight:700; color:#ef4444;">Uygun Olmayan Sınav Formatı</h4>
+                <p id="exam-excel-error-message" style="margin:0.15rem 0 0 0; font-size:0.83rem; color:var(--text-secondary); line-height:1.55; max-width:430px; word-break:break-word;">
+                    Deneme verileri sistemin şablon formatıyla uyumlu değildir. Lütfen yüklediğiniz formatın aşağıdaki örnek şablonla birebir aynı olduğunu kontrol edebilir misiniz?
+                </p>
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.6rem; margin-top:0.75rem;">
+                    <button type="button" onclick="downloadExamTemplate()" style="padding:0.55rem 1rem; background:#10b981; border:1px solid #10b981; color:#ffffff; border-radius:var(--radius-md); font-size:0.8rem; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:0.35rem; transition:all 0.2s;">
+                        <i data-lucide="download" size="14"></i> Örnek Şablonu İndir
+                    </button>
+                    <button type="button" onclick="clearExamExcelFile()" style="padding:0.55rem 1rem; background:none; border:1px solid #ef4444; color:#ef4444; border-radius:var(--radius-md); font-size:0.8rem; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:0.35rem; transition:all 0.2s;">
+                        <i data-lucide="refresh-cw" size="14"></i> Başka Dosya Seç
+                    </button>
+                </div>
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -3184,6 +3213,51 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Deneme Kaydi Silme Secenek Modali -->
+    <div id="delete-exam-modal" class="modal-backdrop" onclick="if(event.target===this) closeDeleteExamModal()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
+        <div style="background:var(--bg-card); border-radius:var(--radius-lg); padding:1.75rem; width:100%; max-width:460px; box-shadow:0 20px 60px rgba(0,0,0,0.3); border:1px solid var(--border-color); color:var(--text-primary); position:relative;">
+            <button type="button" onclick="closeDeleteExamModal()" aria-label="Kapat" style="position:absolute; right:1.1rem; top:1.1rem; background:none; border:none; color:var(--text-secondary); cursor:pointer; padding:0.25rem; display:inline-flex; align-items:center; justify-content:center;">
+                <i data-lucide="x" size="20"></i>
+            </button>
+
+            <div style="text-align:center; margin-bottom:1.25rem;">
+                <div style="background:rgba(239,68,68,0.12); width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 0.85rem auto; color:#ef4444;">
+                    <i data-lucide="trash-2" size="26"></i>
+                </div>
+                <h3 style="margin:0; font-size:1.15rem; font-weight:700; color:var(--text-primary);">Deneme Kaydını Sil</h3>
+                <p id="delete-exam-desc" style="margin:0.4rem 0 0 0; font-size:0.83rem; color:var(--text-secondary); line-height:1.5;">
+                    Bu deneme kaydını nasıl silmek istediğinizi seçin.
+                </p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                <button type="button" id="btn-delete-exam-single" onclick="confirmDeleteExam('single')" style="width:100%; padding:0.8rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary); cursor:pointer; text-align:left; display:flex; align-items:center; gap:0.75rem; transition:all 0.15s;">
+                    <span style="background:rgba(245,158,11,0.14); color:#d97706; width:36px; height:36px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i data-lucide="user-minus" size="18"></i>
+                    </span>
+                    <span>
+                        <strong style="display:block; font-size:0.86rem;">Sadece Bu Öğrencinin Kaydından Sil</strong>
+                        <small style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-top:0.1rem;">Diğer öğrencilerin aynı deneme sonuçları korunur.</small>
+                    </span>
+                </button>
+
+                <button type="button" id="btn-delete-exam-all" onclick="confirmDeleteExam('all')" style="width:100%; padding:0.8rem 1rem; border-radius:var(--radius-md); border:1px solid rgba(239,68,68,0.45); background:rgba(239,68,68,0.06); color:#dc2626; cursor:pointer; text-align:left; display:flex; align-items:center; gap:0.75rem; transition:all 0.15s;">
+                    <span style="background:rgba(239,68,68,0.14); color:#ef4444; width:36px; height:36px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i data-lucide="users" size="18"></i>
+                    </span>
+                    <span>
+                        <strong style="display:block; font-size:0.86rem;">Tüm Öğrencilerin Kaydından Sil</strong>
+                        <small style="display:block; font-size:0.75rem; color:#ef4444; opacity:0.88; margin-top:0.1rem;">Bu deneme sınavı sistemdeki tüm öğrencilerden kalıcı olarak silinir.</small>
+                    </span>
+                </button>
+            </div>
+
+            <button type="button" onclick="closeDeleteExamModal()" style="width:100%; margin-top:1rem; padding:0.6rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); background:var(--bg-card); color:var(--text-secondary); cursor:pointer; font-weight:600; font-size:0.84rem;">
+                Vazgeç
+            </button>
         </div>
     </div>
 
@@ -6782,23 +6856,49 @@ function showSchoolManagementView() {
                     const worksheet = workbook.Sheets[firstSheetName];
                     const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
                     
+                    const INVALID_TEMPLATE_MSG = "Deneme verileri sistemin şablon formatıyla uyumlu değildir. Lütfen yüklediğiniz formatın aşağıdaki örnek şablonla birebir aynı olduğunu kontrol edebilir misiniz?";
+
                     if (rows.length < 3) {
-                        showExamImportError("Dosyada yeterli satır yok (en az 3 satır olmalı).");
-                        if (statusDiv) statusDiv.innerText = 'Hata: Yetersiz satır sayısı.';
+                        showExamImportError(INVALID_TEMPLATE_MSG);
+                        if (statusDiv) statusDiv.innerText = 'Hata: Uyumsuz veya eksik şablon.';
+                        return;
+                    }
+
+                    const normCell = (val) => String(val ?? '').trim().toLocaleUpperCase('tr-TR');
+                    const h1 = rows[0] || [];
+                    const h2 = rows[1] || [];
+                    const isValidHeaders =
+                        normCell(h2[0]) === 'NO' &&
+                        normCell(h2[1]) === 'ADI SOYADI' &&
+                        normCell(h2[2]) === 'SINIF' &&
+                        normCell(h2[3]) === 'ŞUBE' &&
+                        normCell(h2[4]) === 'D' &&
+                        normCell(h2[5]) === 'Y' &&
+                        normCell(h2[6]) === 'N' &&
+                        normCell(h2[25]) === 'D' &&
+                        normCell(h2[26]) === 'Y' &&
+                        normCell(h2[27]) === 'N' &&
+                        normCell(h1[28]) === 'PUAN' &&
+                        normCell(h1[29]) === 'SIRALAMA' &&
+                        normCell(h1[30]) === 'SINAV ADI';
+
+                    if (!isValidHeaders) {
+                        showExamImportError(INVALID_TEMPLATE_MSG);
+                        if (statusDiv) statusDiv.innerText = 'Hata: Sütun düzeni örnek şablonla uyuşmuyor.';
                         return;
                     }
 
                     parsedExamName = "";
                     for (let r = 2; r < rows.length; r++) {
                         const row = rows[r];
-                        if (row && row[38]) {
-                            parsedExamName = String(row[38]).trim();
+                        if (row && row[30]) {
+                            parsedExamName = String(row[30]).trim();
                             break;
                         }
                     }
 
                     if (!parsedExamName) {
-                        showExamImportError("Sınav adı (39. sütun) bulunamadı.");
+                        showExamImportError("Sınav adı sütunu (AE sütunu / SINAV ADI) boş bırakılamaz. Lütfen örnek şablonu kontrol ederek sınav adını doldurunuz.");
                         if (statusDiv) statusDiv.innerText = 'Hata: Sınav adı sütunu boş.';
                         return;
                     }
@@ -6819,16 +6919,16 @@ function showSchoolManagementView() {
                         if (isNaN(no)) continue;
 
                         const subjects = {
-                            turkce: { d: parseFloat(row[4]) || 0, y: parseFloat(row[5]) || 0, b: parseFloat(row[6]) || 0, n: parseFloat(row[7]) || 0 },
-                            sosyal: { d: parseFloat(row[8]) || 0, y: parseFloat(row[9]) || 0, b: parseFloat(row[10]) || 0, n: parseFloat(row[11]) || 0 },
-                            matematik: { d: parseFloat(row[12]) || 0, y: parseFloat(row[13]) || 0, b: parseFloat(row[14]) || 0, n: parseFloat(row[15]) || 0 },
-                            geometri: { d: parseFloat(row[16]) || 0, y: parseFloat(row[17]) || 0, b: parseFloat(row[18]) || 0, n: parseFloat(row[19]) || 0 },
-                            fizik: { d: parseFloat(row[20]) || 0, y: parseFloat(row[21]) || 0, b: parseFloat(row[22]) || 0, n: parseFloat(row[23]) || 0 },
-                            kimya: { d: parseFloat(row[24]) || 0, y: parseFloat(row[25]) || 0, b: parseFloat(row[26]) || 0, n: parseFloat(row[27]) || 0 },
-                            biyoloji: { d: parseFloat(row[28]) || 0, y: parseFloat(row[29]) || 0, b: parseFloat(row[30]) || 0, n: parseFloat(row[31]) || 0 }
+                            turkce: { d: parseFloat(row[4]) || 0, y: parseFloat(row[5]) || 0, b: 0, n: parseFloat(row[6]) || 0 },
+                            sosyal: { d: parseFloat(row[7]) || 0, y: parseFloat(row[8]) || 0, b: 0, n: parseFloat(row[9]) || 0 },
+                            matematik: { d: parseFloat(row[10]) || 0, y: parseFloat(row[11]) || 0, b: 0, n: parseFloat(row[12]) || 0 },
+                            geometri: { d: parseFloat(row[13]) || 0, y: parseFloat(row[14]) || 0, b: 0, n: parseFloat(row[15]) || 0 },
+                            fizik: { d: parseFloat(row[16]) || 0, y: parseFloat(row[17]) || 0, b: 0, n: parseFloat(row[18]) || 0 },
+                            kimya: { d: parseFloat(row[19]) || 0, y: parseFloat(row[20]) || 0, b: 0, n: parseFloat(row[21]) || 0 },
+                            biyoloji: { d: parseFloat(row[22]) || 0, y: parseFloat(row[23]) || 0, b: 0, n: parseFloat(row[24]) || 0 }
                         };
 
-                        const total = { d: parseFloat(row[32]) || 0, y: parseFloat(row[33]) || 0, b: parseFloat(row[34]) || 0, n: parseFloat(row[35]) || 0 };
+                        const total = { d: parseFloat(row[25]) || 0, y: parseFloat(row[26]) || 0, b: 0, n: parseFloat(row[27]) || 0 };
                         if (total.d === 0 && total.y === 0 && total.n === 0) {
                             let dTotal = 0, yTotal = 0, bTotal = 0, nTotal = 0;
                             const subjectsKeys = ['turkce', 'sosyal', 'matematik', 'geometri', 'fizik', 'kimya', 'biyoloji'];
@@ -6846,15 +6946,16 @@ function showSchoolManagementView() {
                         }
                         subjects.toplam = total;
 
-                        const score = parseFloat(row[36]) || 0;
-                        const rank = parseInt(row[37], 10) || 9999;
+                        const score = parseFloat(row[28]) || 0;
+                        const rank = parseInt(row[29], 10) || 9999;
+                        const rowExamName = row[30] ? String(row[30]).trim() : parsedExamName;
 
                         parsedExamRecordsToImport.push({
                             no: no,
                             name: name,
                             class: cls,
                             branch: branch,
-                            deneme: parsedExamName,
+                            deneme: rowExamName,
                             subjects: subjects,
                             puan: score,
                             siralama: rank
@@ -6862,7 +6963,11 @@ function showSchoolManagementView() {
                     }
 
                     if (parsedExamRecordsToImport.length > 0) {
-                        if (statusDiv) statusDiv.innerText = `"${parsedExamName}" sınavına ait ${parsedExamRecordsToImport.length} kayıt aktarıma hazır.`;
+                        const distinctExams = [...new Set(parsedExamRecordsToImport.map(r => r.deneme))];
+                        const examSummaryLabel = distinctExams.length > 1
+                            ? `${distinctExams.length} farklı sınava ait ${parsedExamRecordsToImport.length} kayıt`
+                            : `"${parsedExamName}" sınavına ait ${parsedExamRecordsToImport.length} kayıt`;
+                        if (statusDiv) statusDiv.innerText = `${examSummaryLabel} aktarıma hazır.`;
                         
                         const dropzone = document.getElementById('exam-excel-dropzone');
                         const successArea = document.getElementById('exam-excel-success-area');
@@ -6909,7 +7014,11 @@ function showSchoolManagementView() {
             if (statusDiv) statusDiv.innerText = 'Sınav verileri buluta aktarılıyor...';
 
             try {
-                await saveRecordsToDB(parsedExamRecordsToImport, `"${parsedExamName}" sınavına ait ${parsedExamRecordsToImport.length} kayıt yüklendi!`);
+                const distinctExams = [...new Set(parsedExamRecordsToImport.map(r => r.deneme))];
+                const successMsg = distinctExams.length > 1
+                    ? `${distinctExams.length} farklı sınava ait ${parsedExamRecordsToImport.length} kayıt yüklendi!`
+                    : `"${parsedExamName}" sınavına ait ${parsedExamRecordsToImport.length} kayıt yüklendi!`;
+                await saveRecordsToDB(parsedExamRecordsToImport, successMsg);
                 closeExamImportModal();
             } catch (error) {
                 console.error("startExamImport error:", error);
@@ -6939,7 +7048,7 @@ function showSchoolManagementView() {
                 return;
             }
 
-            const examName = newRecords[0]?.deneme || "Bilinmeyen Sınav";
+            const distinctExams = [...new Set(newRecords.map(r => r.deneme || "Bilinmeyen Sınav"))];
 
             const loadingOverlay = document.getElementById('exam-import-loading-overlay');
             const loadingPercentText = document.getElementById('exam-import-loading-percent');
@@ -6954,20 +7063,20 @@ function showSchoolManagementView() {
             }
 
             try {
-                // 1. Sınavlar tablosuna eklemeyi deneyelim
+                // 1. Sınavlar tablosuna her bir sınavı ekleyelim
                 const { error: errExam } = await supabaseClient
                     .from('exams')
-                    .upsert({ name: examName }, { onConflict: 'name' });
+                    .upsert(distinctExams.map(name => ({ name })), { onConflict: 'name' });
                 
-                // 2. Şimdi bu sınava ait eski kayıtlar varsa onları silelim (tekrar yükleme desteği için)
+                // 2. Şimdi bu sınavlara ait eski kayıtlar varsa onları silelim (tekrar yükleme desteği için)
                 await supabaseClient
                     .from('exam_results')
                     .delete()
-                    .eq('exam_name', examName);
+                    .in('exam_name', distinctExams);
 
                 // 3. Öğrencileri toplu olarak exam_results tablosuna ekleyelim
                 const recordsToInsert = newRecords.map(r => ({
-                    exam_name: examName,
+                    exam_name: r.deneme || "Bilinmeyen Sınav",
                     student_no: parseInt(r.no, 10) || null,
                     student_name: r.name,
                     student_class: r.class,
@@ -7230,14 +7339,14 @@ function showSchoolManagementView() {
                             ${r.deneme}
                         </button>
                     </td>
-                    <td style="text-align:center;">${t.d}</td><td style="text-align:center;">${t.y}</td><td style="text-align:center;">${t.b}</td><td class="cell-net">${t.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${s.d}</td><td style="text-align:center;">${s.y}</td><td style="text-align:center;">${s.b}</td><td class="cell-net">${s.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${m.d}</td><td style="text-align:center;">${m.y}</td><td style="text-align:center;">${m.b}</td><td class="cell-net">${m.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${g.d}</td><td style="text-align:center;">${g.y}</td><td style="text-align:center;">${g.b}</td><td class="cell-net">${g.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${f.d}</td><td style="text-align:center;">${f.y}</td><td style="text-align:center;">${f.b}</td><td class="cell-net">${f.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${k.d}</td><td style="text-align:center;">${k.y}</td><td style="text-align:center;">${k.b}</td><td class="cell-net">${k.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${b.d}</td><td style="text-align:center;">${b.y}</td><td style="text-align:center;">${b.b}</td><td class="cell-net">${b.n.toFixed(2)}</td>
-                    <td style="text-align:center; font-weight:600;">${tot.d}</td><td style="text-align:center; font-weight:600;">${tot.y}</td><td style="text-align:center; font-weight:600;">${tot.b}</td><td class="cell-net">${tot.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${t.d}</td><td style="text-align:center;">${t.y}</td><td class="cell-net">${t.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${s.d}</td><td style="text-align:center;">${s.y}</td><td class="cell-net">${s.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${m.d}</td><td style="text-align:center;">${m.y}</td><td class="cell-net">${m.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${g.d}</td><td style="text-align:center;">${g.y}</td><td class="cell-net">${g.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${f.d}</td><td style="text-align:center;">${f.y}</td><td class="cell-net">${f.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${k.d}</td><td style="text-align:center;">${k.y}</td><td class="cell-net">${k.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${b.d}</td><td style="text-align:center;">${b.y}</td><td class="cell-net">${b.n.toFixed(2)}</td>
+                    <td style="text-align:center; font-weight:600;">${tot.d}</td><td style="text-align:center; font-weight:600;">${tot.y}</td><td class="cell-net">${tot.n.toFixed(2)}</td>
                     <td class="cell-score" style="text-align:center;">${r.puan > 0 ? r.puan.toFixed(3) : '-'}</td>
                     <td class="cell-rank" style="text-align:center;">${r.siralama > 0 ? r.siralama : '-'}</td>
                 `;
@@ -7259,14 +7368,14 @@ function showSchoolManagementView() {
             const count = studentRecords.length;
             avgRow.innerHTML = `
                 <td style="font-weight:bold;">ORTALAMALAR</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.turkce / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.sosyal / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.matematik / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.geometri / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.fizik / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.kimya / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.biyoloji / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.toplam / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.turkce / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.sosyal / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.matematik / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.geometri / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.fizik / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.kimya / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.biyoloji / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.toplam / count).toFixed(2)}</td>
                 <td class="cell-score" style="text-align:center;">-</td>
                 <td class="cell-rank" style="text-align:center; font-weight:bold;">${avgRank}</td>
             `;
@@ -7485,14 +7594,14 @@ function showSchoolManagementView() {
                             ${r.deneme}
                         </button>
                     </td>
-                    <td style="text-align:center;">${t.d}</td><td style="text-align:center;">${t.y}</td><td style="text-align:center;">${t.b}</td><td class="cell-net">${t.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${s.d}</td><td style="text-align:center;">${s.y}</td><td style="text-align:center;">${s.b}</td><td class="cell-net">${s.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${m.d}</td><td style="text-align:center;">${m.y}</td><td style="text-align:center;">${m.b}</td><td class="cell-net">${m.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${g.d}</td><td style="text-align:center;">${g.y}</td><td style="text-align:center;">${g.b}</td><td class="cell-net">${g.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${f.d}</td><td style="text-align:center;">${f.y}</td><td style="text-align:center;">${f.b}</td><td class="cell-net">${f.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${k.d}</td><td style="text-align:center;">${k.y}</td><td style="text-align:center;">${k.b}</td><td class="cell-net">${k.n.toFixed(2)}</td>
-                    <td style="text-align:center;">${b.d}</td><td style="text-align:center;">${b.y}</td><td style="text-align:center;">${b.b}</td><td class="cell-net">${b.n.toFixed(2)}</td>
-                    <td style="text-align:center; font-weight:600;">${tot.d}</td><td style="text-align:center; font-weight:600;">${tot.y}</td><td style="text-align:center; font-weight:600;">${tot.b}</td><td class="cell-net">${tot.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${t.d}</td><td style="text-align:center;">${t.y}</td><td class="cell-net">${t.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${s.d}</td><td style="text-align:center;">${s.y}</td><td class="cell-net">${s.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${m.d}</td><td style="text-align:center;">${m.y}</td><td class="cell-net">${m.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${g.d}</td><td style="text-align:center;">${g.y}</td><td class="cell-net">${g.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${f.d}</td><td style="text-align:center;">${f.y}</td><td class="cell-net">${f.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${k.d}</td><td style="text-align:center;">${k.y}</td><td class="cell-net">${k.n.toFixed(2)}</td>
+                    <td style="text-align:center;">${b.d}</td><td style="text-align:center;">${b.y}</td><td class="cell-net">${b.n.toFixed(2)}</td>
+                    <td style="text-align:center; font-weight:600;">${tot.d}</td><td style="text-align:center; font-weight:600;">${tot.y}</td><td class="cell-net">${tot.n.toFixed(2)}</td>
                     <td class="cell-score" style="text-align:center;">${r.puan > 0 ? r.puan.toFixed(3) : '-'}</td>
                     <td class="cell-rank" style="text-align:center;">${r.siralama > 0 ? r.siralama : '-'}</td>
                 `;
@@ -7514,14 +7623,14 @@ function showSchoolManagementView() {
             const count = records.length;
             avgRow.innerHTML = `
                 <td colspan="${isAdmin ? 2 : 1}" style="font-weight:bold;">ORTALAMALAR</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.turkce / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.sosyal / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.matematik / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.geometri / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.fizik / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.kimya / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.biyoloji / count).toFixed(2)}</td>
-                <td colspan="3"></td><td class="cell-net">${(sumNets.toplam / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.turkce / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.sosyal / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.matematik / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.geometri / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.fizik / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.kimya / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.biyoloji / count).toFixed(2)}</td>
+                <td colspan="2"></td><td class="cell-net">${(sumNets.toplam / count).toFixed(2)}</td>
                 <td class="cell-score" style="text-align:center;">-</td>
                 <td class="cell-rank" style="text-align:center; font-weight:bold;">${avgRank}</td>
             `;
@@ -7539,21 +7648,73 @@ function showSchoolManagementView() {
             }
         }
 
-        async function deleteExamRecord(id, examName, studentNo) {
-            if (!confirm(`Bu öğrencinin "${examName}" deneme sınavı sonucunu silmek istediğinize emin misiniz?`)) {
-                return;
+        let pendingDeleteExam = null;
+
+        function deleteExamRecord(id, examName, studentNo) {
+            const studentName = document.getElementById('report-student-name')?.innerText || `No: ${studentNo}`;
+            pendingDeleteExam = { id, examName, studentNo };
+
+            const descEl = document.getElementById('delete-exam-desc');
+            if (descEl) {
+                descEl.innerHTML = `<strong>${studentName}</strong> için <strong>"${examName}"</strong> deneme kaydını nasıl silmek istediğinizi seçin:`;
             }
 
+            const modal = document.getElementById('delete-exam-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+        }
+
+        function closeDeleteExamModal() {
+            const modal = document.getElementById('delete-exam-modal');
+            if (modal) modal.style.display = 'none';
+            pendingDeleteExam = null;
+        }
+
+        async function confirmDeleteExam(scope) {
+            if (!pendingDeleteExam) return;
+            const { id, examName, studentNo } = pendingDeleteExam;
+
+            const singleBtn = document.getElementById('btn-delete-exam-single');
+            const allBtn = document.getElementById('btn-delete-exam-all');
+            if (singleBtn) singleBtn.disabled = true;
+            if (allBtn) allBtn.disabled = true;
+
             try {
-                const { error } = await supabaseClient
-                    .from('exam_results')
-                    .delete()
-                    .eq('id', id);
+                let error = null;
+
+                if (scope === 'all') {
+                    const resResults = await supabaseClient
+                        .from('exam_results')
+                        .delete()
+                        .eq('exam_name', examName);
+                    error = resResults.error;
+
+                    if (!error) {
+                        const resExam = await supabaseClient
+                            .from('exams')
+                            .delete()
+                            .eq('name', examName);
+                        if (resExam.error) error = resExam.error;
+                    }
+                } else {
+                    const resSingle = await supabaseClient
+                        .from('exam_results')
+                        .delete()
+                        .eq('id', id);
+                    error = resSingle.error;
+                }
 
                 if (error) {
                     showToast("Hata: Sınav sonucu silinemedi: " + error.message, "error");
                 } else {
-                    showToast("Sınav sonucu başarıyla silindi.");
+                    closeDeleteExamModal();
+                    showToast(
+                        scope === 'all'
+                            ? `"${examName}" denemesi tüm öğrencilerden kalıcı olarak silindi.`
+                            : `"${examName}" deneme kaydı bu öğrenciden silindi.`
+                    );
                     await loadExamData();
                     const studentRecords = examDatabase.filter(r => r.no === studentNo);
                     if (studentRecords.length > 0) {
@@ -7567,8 +7728,20 @@ function showSchoolManagementView() {
             } catch (err) {
                 console.error("Delete exam result error:", err);
                 showToast("Silme işlemi sırasında bir hata oluştu.", "error");
+            } finally {
+                if (singleBtn) singleBtn.disabled = false;
+                if (allBtn) allBtn.disabled = false;
             }
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const delModal = document.getElementById('delete-exam-modal');
+                if (delModal && delModal.style.display === 'flex') {
+                    closeDeleteExamModal();
+                }
+            }
+        });
 
         function showExamLeaderboard(examName) {
             const modal = document.getElementById('exam-leaderboard-modal');
