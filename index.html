@@ -4044,16 +4044,34 @@
         async function loadExamData() {
             if (supabaseClient) {
                 try {
-                    const { data, error } = await supabaseClient
-                        .from('exam_results')
-                        .select('*')
-                        .order('id', { ascending: true });
+                    const pageSize = 1000;
+                    let from = 0;
+                    let allRows = [];
+                    let queryError = null;
+
+                    while (true) {
+                        const { data: chunk, error } = await supabaseClient
+                            .from('exam_results')
+                            .select('*')
+                            .order('id', { ascending: true })
+                            .range(from, from + pageSize - 1);
+
+                        if (error) {
+                            queryError = error;
+                            break;
+                        }
+                        if (!chunk || chunk.length === 0) break;
+
+                        allRows = allRows.concat(chunk);
+                        if (chunk.length < pageSize) break;
+                        from += pageSize;
+                    }
                     
-                    if (error) {
-                        console.error("Supabase loadExamData query error:", error);
+                    if (queryError) {
+                        console.error("Supabase loadExamData query error:", queryError);
                         examDatabase = [];
                     } else {
-                        examDatabase = (data || []).map(r => {
+                        examDatabase = allRows.map(r => {
                             const sub = r.subjects || {};
                             let toplam = sub.toplam || { d: 0, y: 0, b: 0, n: 0 };
                             
