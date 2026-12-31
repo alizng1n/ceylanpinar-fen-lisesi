@@ -80,8 +80,8 @@
 
         /* DYNAMIC PORTAL BACKGROUND MODES (e-Okul Style) */
         body.portal-mode {
-            background: #102a43 !important;
-            color: var(--text-primary) !important;
+            background: #cbd5e1 !important;
+            color: #0f172a !important;
         }
         
         [data-theme="dark"] body.portal-mode {
@@ -90,10 +90,10 @@
         }
         
         body.portal-mode header {
-            background: rgba(16, 42, 67, 0.85) !important;
+            background: rgba(226, 232, 240, 0.85) !important;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
             box-shadow: var(--shadow-sm) !important;
             transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
@@ -108,7 +108,7 @@
         }
         
         body.portal-mode header .logo-title {
-            color: #ffffff !important;
+            color: #0f172a !important;
         }
         
         [data-theme="dark"] body.portal-mode header .logo-title {
@@ -116,43 +116,39 @@
         }
         
         body.portal-mode header .logo-subtitle {
-            color: rgba(255, 255, 255, 0.75) !important;
+            color: #64748b !important;
         }
         
         [data-theme="dark"] body.portal-mode header .logo-subtitle {
             color: rgba(255, 255, 255, 0.75) !important;
         }
         
-        /* Button overrides in portal mode (only on dark background areas, not inside white modals/cards) */
-        body.portal-mode header .btn-secondary,
-        body.portal-mode .hub-header .btn-secondary,
-        [data-theme="dark"] body.portal-mode .btn-secondary {
+        /* Button overrides in dark portal mode */
+        [data-theme="dark"] body.portal-mode header .btn-secondary,
+        [data-theme="dark"] body.portal-mode .hub-header .btn-secondary {
             background: rgba(255, 255, 255, 0.1) !important;
             border: 1px solid rgba(255, 255, 255, 0.2) !important;
             color: #ffffff !important;
         }
 
-        body.portal-mode header .btn-secondary:hover,
-        body.portal-mode .hub-header .btn-secondary:hover,
-        [data-theme="dark"] body.portal-mode .btn-secondary:hover {
+        [data-theme="dark"] body.portal-mode header .btn-secondary:hover,
+        [data-theme="dark"] body.portal-mode .hub-header .btn-secondary:hover {
             background: rgba(255, 255, 255, 0.18) !important;
         }
         
-        body.portal-mode .theme-toggle,
         [data-theme="dark"] body.portal-mode .theme-toggle {
             border: 1px solid rgba(255, 255, 255, 0.2) !important;
             color: #ffffff !important;
         }
         
-        body.portal-mode .theme-toggle:hover,
         [data-theme="dark"] body.portal-mode .theme-toggle:hover {
             background: rgba(255, 255, 255, 0.1) !important;
         }
 
         body.portal-mode footer {
             background: transparent !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
-            color: rgba(255, 255, 255, 0.6) !important;
+            border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+            color: #64748b !important;
         }
 
         [data-theme="dark"] body.portal-mode footer {
@@ -216,6 +212,130 @@
             color: var(--text-secondary);
             font-weight: 500;
             line-height: 1.2;
+        }
+
+        /* Header YKS/2027 Kompakt Canli Geri Sayim */
+        .yks-header-countdown {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+            flex-shrink: 1;
+        }
+        .yks-header-countdown.active {
+            display: flex;
+        }
+        .yks-brand-tag {
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            color: #0f172a;
+            white-space: nowrap;
+            padding-right: 0.75rem;
+            border-right: 1px solid rgba(15, 23, 42, 0.16);
+            line-height: 1.1;
+        }
+        [data-theme="dark"] .yks-brand-tag {
+            color: #ffffff;
+            border-right-color: rgba(255, 255, 255, 0.2);
+        }
+        .yks-rings-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .yks-ring-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .yks-ring-box {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+        [data-theme="dark"] .yks-ring-box {
+            background: #0f172a;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+        .yks-ring-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .yks-ring-track {
+            fill: none;
+            stroke: rgba(37, 99, 235, 0.22);
+            stroke-width: 3.8;
+        }
+        [data-theme="dark"] .yks-ring-track {
+            stroke: rgba(96, 165, 250, 0.24);
+        }
+        .yks-ring-progress {
+            fill: none;
+            stroke: #2563eb;
+            stroke-width: 3.8;
+            stroke-dasharray: 113.1;
+            stroke-dashoffset: 113.1;
+            transition: stroke-dashoffset 0.35s ease;
+        }
+        [data-theme="dark"] .yks-ring-progress {
+            stroke: #60a5fa;
+        }
+        .yks-ring-val {
+            position: relative;
+            z-index: 1;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #0f172a;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+        [data-theme="dark"] .yks-ring-val {
+            color: #f8fafc;
+        }
+        .yks-ring-lbl {
+            font-size: 0.54rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #475569;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+        [data-theme="dark"] .yks-ring-lbl {
+            color: rgba(255, 255, 255, 0.75);
+        }
+        @media (max-width: 640px) {
+            .yks-header-countdown {
+                gap: 0.45rem;
+            }
+            .yks-brand-tag {
+                font-size: 0.72rem;
+                padding-right: 0.45rem;
+            }
+            .yks-rings-row {
+                gap: 0.3rem;
+            }
+            .yks-ring-box {
+                width: 35px;
+                height: 35px;
+            }
+            .yks-ring-val {
+                font-size: 0.62rem;
+            }
+            .yks-ring-lbl {
+                font-size: 0.46rem;
+                letter-spacing: 0.03em;
+            }
         }
 
         /* Fixed Alignment for Header Actions (Resolves theme btn movement) */
@@ -611,8 +731,8 @@
             background-position: center -75px;
             background-repeat: no-repeat;
             background-size: 125% 190%;
-            opacity: 0.24;
-            filter: invert(1) contrast(1.3);
+            opacity: 0.22;
+            filter: contrast(1.8) brightness(0.55);
             pointer-events: none;
         }
 
@@ -623,9 +743,10 @@
 
 
         .welcome-logo {
-            width: 90px;
-            height: 90px;
-            margin-bottom: 0.5rem;
+            width: 106px;
+            height: 106px;
+            margin-top: 0.6rem;
+            margin-bottom: 0.35rem;
             filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));
         }
 
@@ -634,7 +755,7 @@
             font-size: 0.92rem;
             letter-spacing: 0.14em;
             font-weight: 800;
-            color: rgba(255, 255, 255, 0.92);
+            color: #000000;
             margin: 0.2rem 0 0.35rem;
             opacity: 1;
             text-align: center;
@@ -648,7 +769,7 @@
             font-size: 2.6rem;
             font-weight: 800;
             letter-spacing: -0.025em;
-            color: #ffffff;
+            color: #000000;
             margin: 0;
         }
 
@@ -746,9 +867,9 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
             padding-bottom: 0.5rem;
-            color: #f8fafc;
+            color: #0f172a;
         }
 
         [data-theme="dark"] .portal-announcements-grid h3 {
@@ -872,11 +993,11 @@
             font-weight: 500;
         }
 
-        body.portal-mode .hub-title-area h2 {
+        [data-theme="dark"] body.portal-mode .hub-title-area h2 {
             color: #ffffff;
         }
 
-        body.portal-mode .hub-title-area p {
+        [data-theme="dark"] body.portal-mode .hub-title-area p {
             color: rgba(255, 255, 255, 0.78);
         }
 
@@ -1449,7 +1570,6 @@
             color: #0f172a !important; /* Legible dark color in light mode */
         }
 
-        body.portal-mode .footer-col h4,
         [data-theme="dark"] body.portal-mode .footer-col h4 {
             color: #ffffff !important;
         }
@@ -1466,8 +1586,6 @@
             text-decoration: none;
         }
 
-        body.portal-mode .footer-col p,
-        body.portal-mode .footer-col a,
         [data-theme="dark"] body.portal-mode .footer-col p,
         [data-theme="dark"] body.portal-mode .footer-col a {
             color: rgba(255, 255, 255, 0.75) !important;
@@ -2165,104 +2283,7 @@
             background-color: var(--bg-page) !important;
         }
 
-        /* Yilbasi Kar Yagisi Efekti */
-        #snow-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9998;
-        }
-
-        /* Ust Panel Altindan Sarkan Yilbasi Isiklari (Sadece Ana Sayfa) */
-        .holiday-lights {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            height: 30px;
-            display: none;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 0 8px;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 9998;
-        }
-        .holiday-lights.active {
-            display: flex;
-        }
-        .holiday-bulb-wrap {
-            position: relative;
-            flex: 1 1 0;
-            min-width: 42px;
-            height: 28px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .holiday-bulb-wrap::before {
-            content: "";
-            position: absolute;
-            top: -10px;
-            left: -50%;
-            width: 100%;
-            height: 16px;
-            border-bottom: 1.5px solid rgba(34, 84, 52, 0.9);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        .holiday-bulb-wrap:first-child::before {
-            left: -20%;
-        }
-        .holiday-socket {
-            width: 5px;
-            height: 5px;
-            background: #1b3b28;
-            border-radius: 1.5px 1.5px 0 0;
-            margin-top: 4px;
-            z-index: 2;
-        }
-        .holiday-bulb {
-            width: 7px;
-            height: 11px;
-            border-radius: 50% 50% 55% 55% / 40% 40% 60% 60%;
-            z-index: 1;
-            will-change: opacity;
-            animation: bulb-twinkle 3s ease-in-out infinite;
-        }
-        .holiday-bulb.red {
-            background: #f87171;
-            box-shadow: 0 2px 8px 1px rgba(239, 68, 68, 0.8);
-            animation-delay: 0s;
-        }
-        .holiday-bulb.yellow {
-            background: #fde047;
-            box-shadow: 0 2px 8px 1px rgba(250, 204, 21, 0.8);
-            animation-delay: 0.75s;
-        }
-        .holiday-bulb.green {
-            background: #4ade80;
-            box-shadow: 0 2px 8px 1px rgba(34, 197, 94, 0.8);
-            animation-delay: 1.5s;
-        }
-        .holiday-bulb.blue {
-            background: #38bdf8;
-            box-shadow: 0 2px 8px 1px rgba(56, 189, 248, 0.8);
-            animation-delay: 2.25s;
-        }
-        @keyframes bulb-twinkle {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.5;
-            }
-        }
         @media print {
-            #snow-canvas,
-            #holiday-lights,
             #feedback-fab {
                 display: none !important;
             }
@@ -2275,72 +2296,62 @@
             bottom: 1.25rem;
             z-index: 9997;
             display: none;
-            align-items: center;
-            gap: 0.55rem;
-            padding: 0.7rem 1.15rem;
+            padding: 2px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.9);
+            border: none;
+            background: rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+            overflow: hidden;
+            isolation: isolate;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22), 0 0 18px rgba(239, 68, 68, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .feedback-fab::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 260px;
+            height: 260px;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg 230deg,
+                rgba(239, 68, 68, 0.08) 260deg,
+                rgba(239, 68, 68, 0.35) 305deg,
+                rgba(239, 68, 68, 0.85) 340deg,
+                #ff6b6b 352deg,
+                rgba(255, 107, 107, 0.25) 358deg,
+                transparent 360deg
+            );
+            transform: translate(-50%, -50%) rotate(0deg);
+            animation: feedback-beam-spin 7s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .feedback-fab-inner {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.68rem 1.12rem;
+            border-radius: 999px;
             background: #ffffff;
             color: #0f172a;
             font-size: 0.84rem;
             font-weight: 700;
-            cursor: pointer;
-            overflow: hidden;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(56, 189, 248, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-            animation: feedback-pulse 4s ease-in-out infinite;
-        }
-        .feedback-icon-wrap {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            transition: background 0.2s ease;
         }
         .feedback-fab svg {
             color: #0284c7;
-            transform-origin: center;
-            animation: feedback-icon-nudge 5.5s ease-in-out infinite;
+            flex-shrink: 0;
         }
-        .feedback-live-dot {
-            position: absolute;
-            top: -2px;
-            right: -3px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #10b981;
-            border: 1.5px solid #ffffff;
-        }
-        .feedback-live-dot::after {
-            content: "";
-            position: absolute;
-            inset: -2px;
-            border-radius: 50%;
-            background: rgba(16, 185, 129, 0.7);
-            animation: feedback-dot-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-        @keyframes feedback-icon-nudge {
-            0%, 84%, 100% {
-                transform: scale(1) rotate(0deg);
+        @keyframes feedback-beam-spin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
             }
-            88% {
-                transform: scale(1.14) rotate(-8deg);
-            }
-            92% {
-                transform: scale(1.14) rotate(7deg);
-            }
-            96% {
-                transform: scale(1.06) rotate(-3deg);
-            }
-        }
-        @keyframes feedback-dot-ping {
-            0% {
-                transform: scale(1);
-                opacity: 0.85;
-            }
-            75%, 100% {
-                transform: scale(2.4);
-                opacity: 0;
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
             }
         }
         .feedback-success-view {
@@ -2369,44 +2380,18 @@
             0% { transform: scale(0.5); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
-        .feedback-fab::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.22), transparent);
-            transform: skewX(-22deg);
-            animation: feedback-shine 5s ease-in-out infinite;
-            pointer-events: none;
-        }
         .feedback-fab.visible {
             display: inline-flex;
         }
         .feedback-fab:hover {
             transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3), 0 0 22px rgba(239, 68, 68, 0.42);
+        }
+        .feedback-fab:hover .feedback-fab-inner {
             background: #f8fafc;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
         }
         .feedback-fab:active {
             transform: translateY(0) scale(0.99);
-        }
-        @keyframes feedback-pulse {
-            0%, 100% {
-                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(56, 189, 248, 0.45);
-            }
-            60% {
-                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 0 10px rgba(56, 189, 248, 0);
-            }
-        }
-        @keyframes feedback-shine {
-            0%, 72% {
-                left: -120%;
-            }
-            100% {
-                left: 160%;
-            }
         }
         .feedback-type-group {
             display: grid;
@@ -2441,7 +2426,10 @@
             .feedback-fab {
                 right: 0.9rem;
                 bottom: 0.9rem;
-                padding: 0.6rem 0.9rem;
+                padding: 2px;
+            }
+            .feedback-fab-inner {
+                padding: 0.58rem 0.9rem;
                 font-size: 0.78rem;
             }
             .feedback-type-group {
@@ -2463,6 +2451,68 @@
     </div>
 
     <header>
+        <!-- Ana Sayfa Sol Ust YKS/2027 Canli Geri Sayim -->
+        <div class="yks-header-countdown" id="yks-header-countdown" aria-label="YKS 2027 Geri Sayım">
+            <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+                <defs>
+                    <mask id="yks-tick-mask">
+                        <circle cx="22" cy="22" r="18" fill="none" stroke="white" stroke-width="5" stroke-dasharray="1.45 1.69" />
+                    </mask>
+                </defs>
+            </svg>
+            <span class="yks-brand-tag">YKS/2027</span>
+            <div class="yks-rings-row">
+                <div class="yks-ring-unit">
+                    <div class="yks-ring-box">
+                        <svg class="yks-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                            <g mask="url(#yks-tick-mask)">
+                                <circle class="yks-ring-track" cx="22" cy="22" r="18" />
+                                <circle class="yks-ring-progress" id="yks-ring-days" cx="22" cy="22" r="18" />
+                            </g>
+                        </svg>
+                        <span class="yks-ring-val" id="yks-val-days">00</span>
+                    </div>
+                    <span class="yks-ring-lbl">GÜN</span>
+                </div>
+                <div class="yks-ring-unit">
+                    <div class="yks-ring-box">
+                        <svg class="yks-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                            <g mask="url(#yks-tick-mask)">
+                                <circle class="yks-ring-track" cx="22" cy="22" r="18" />
+                                <circle class="yks-ring-progress" id="yks-ring-hours" cx="22" cy="22" r="18" />
+                            </g>
+                        </svg>
+                        <span class="yks-ring-val" id="yks-val-hours">00</span>
+                    </div>
+                    <span class="yks-ring-lbl">SAAT</span>
+                </div>
+                <div class="yks-ring-unit">
+                    <div class="yks-ring-box">
+                        <svg class="yks-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                            <g mask="url(#yks-tick-mask)">
+                                <circle class="yks-ring-track" cx="22" cy="22" r="18" />
+                                <circle class="yks-ring-progress" id="yks-ring-mins" cx="22" cy="22" r="18" />
+                            </g>
+                        </svg>
+                        <span class="yks-ring-val" id="yks-val-mins">00</span>
+                    </div>
+                    <span class="yks-ring-lbl">DAKİKA</span>
+                </div>
+                <div class="yks-ring-unit">
+                    <div class="yks-ring-box">
+                        <svg class="yks-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                            <g mask="url(#yks-tick-mask)">
+                                <circle class="yks-ring-track" cx="22" cy="22" r="18" />
+                                <circle class="yks-ring-progress" id="yks-ring-secs" cx="22" cy="22" r="18" />
+                            </g>
+                        </svg>
+                        <span class="yks-ring-val" id="yks-val-secs">00</span>
+                    </div>
+                    <span class="yks-ring-lbl">SANİYE</span>
+                </div>
+            </div>
+        </div>
+
         <!-- Id and default hidden logo for selection page header -->
         <div class="logo-section" id="header-logo-section" style="display:none;" onclick="handleLogoClick()">
             <div class="logo-icon" id="logo-container">
@@ -2501,7 +2551,6 @@
                 <i data-lucide="moon"></i>
             </button>
         </div>
-        <div id="holiday-lights" class="holiday-lights" aria-hidden="true"></div>
     </header>
 
     <div class="app-container no-sidebar" id="app-container">
@@ -3488,17 +3537,17 @@
             <div style="display: flex; flex-direction: column; gap: 1rem;">
                 <div style="display: flex; flex-direction: column; gap: 0.35rem;">
                     <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);">Öğrenci Numarası</label>
-                    <input type="number" id="student-login-no" class="input-field" placeholder="Örn: 96" onkeydown="handleStudentLoginKeydown(event)" style="height: 44px; border-radius: var(--radius-md); font-size: 0.88rem; padding: 0 0.75rem; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
+                    <input type="number" id="student-login-no" class="input-field" onkeydown="handleStudentLoginKeydown(event)" style="height: 44px; border-radius: var(--radius-md); font-size: 0.88rem; padding: 0 0.75rem; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
                 </div>
                 
                 <div style="display: flex; flex-direction: column; gap: 0.35rem;">
                     <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);">Adı</label>
-                    <input type="text" id="student-login-ad" class="input-field" placeholder="Örn: ABDULLAH" onkeydown="handleStudentLoginKeydown(event)" style="height: 44px; border-radius: var(--radius-md); font-size: 0.88rem; padding: 0 0.75rem; text-transform: uppercase; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
+                    <input type="text" id="student-login-ad" class="input-field" onkeydown="handleStudentLoginKeydown(event)" style="height: 44px; border-radius: var(--radius-md); font-size: 0.88rem; padding: 0 0.75rem; text-transform: uppercase; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
                 </div>
                 
                 <div style="display: flex; flex-direction: column; gap: 0.35rem;">
                     <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);">Soyadı</label>
-                    <input type="text" id="student-login-soyad" class="input-field" placeholder="Örn: BALCA" onkeydown="handleStudentLoginKeydown(event)" style="height: 44px; border-radius: var(--radius-md); font-size: 0.88rem; padding: 0 0.75rem; text-transform: uppercase; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
+                    <input type="text" id="student-login-soyad" class="input-field" onkeydown="handleStudentLoginKeydown(event)" style="height: 44px; border-radius: var(--radius-md); font-size: 0.88rem; padding: 0 0.75rem; text-transform: uppercase; border:1px solid var(--border-color); background:var(--bg-page); color:var(--text-primary);">
                 </div>
                 
                 <div style="display: flex; flex-direction: column; gap: 0.35rem;">
@@ -8052,11 +8101,10 @@ function showSchoolManagementView() {
 
     <!-- Ana Sayfa Sag Alt Geri Bildirim Butonu -->
     <button type="button" id="feedback-fab" class="feedback-fab" onclick="openFeedbackModal()" title="Hata veya Öneri Bildir" aria-label="Hata veya Öneri Bildir">
-        <span class="feedback-icon-wrap">
+        <span class="feedback-fab-inner">
             <i data-lucide="message-square-plus" size="17"></i>
-            <span class="feedback-live-dot" aria-hidden="true"></span>
+            <span>Hata / Öneri Bildir</span>
         </span>
-        <span>Hata / Öneri Bildir</span>
     </button>
 
     <!-- Hata / Oneri Bildirim Modali -->
@@ -8131,119 +8179,41 @@ function showSchoolManagementView() {
         </div>
     </div>
 
-    <!-- Yilbasi Kar Yagisi Katmani -->
-    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+    <!-- Ana Sayfa Geri Bildirim ve YKS Geri Sayim Kontrolu -->
     <script>
         (function () {
-            const canvas = document.getElementById('snow-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
+            const YKS_TARGET = new Date(2027, 5, 19, 10, 15, 0).getTime();
+            const RING_CIRCUMFERENCE = 2 * Math.PI * 18;
+            let yksTimerId = null;
 
-            let width = 0;
-            let height = 0;
-            let dpr = 1;
-            let flakes = [];
-            let animId = null;
-
-            function getFlakeCount() {
-                return window.innerWidth < 768 ? 30 : 54;
+            function setRingProgress(el, ratio) {
+                if (!el) return;
+                const clamped = Math.max(0, Math.min(1, ratio));
+                el.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
             }
 
-            function createFlake(startTop = false) {
-                const type = Math.random() < 0.65 ? 'dot' : 'crystal';
-                const radius = type === 'dot'
-                    ? (1.3 + Math.random() * 2.2)
-                    : (4 + Math.random() * 4.5);
+            function updateYksCountdown() {
+                const diff = Math.max(0, YKS_TARGET - Date.now());
+                const totalSeconds = Math.floor(diff / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const mins = Math.floor((totalSeconds % 3600) / 60);
+                const secs = totalSeconds % 60;
 
-                return {
-                    type,
-                    x: Math.random() * width,
-                    y: startTop ? -15 - Math.random() * 40 : Math.random() * height,
-                    r: radius,
-                    speedY: 0.2 + (radius * 0.032) + Math.random() * 0.16,
-                    speedX: (Math.random() - 0.5) * 0.16,
-                    swayAmp: 0.18 + Math.random() * 0.3,
-                    swayPhase: Math.random() * Math.PI * 2,
-                    swaySpeed: 0.004 + Math.random() * 0.006,
-                    rotation: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.006,
-                    alpha: type === 'dot' ? (0.35 + Math.random() * 0.55) : (0.38 + Math.random() * 0.45)
-                };
-            }
+                const dEl = document.getElementById('yks-val-days');
+                const hEl = document.getElementById('yks-val-hours');
+                const mEl = document.getElementById('yks-val-mins');
+                const sEl = document.getElementById('yks-val-secs');
 
-            function drawSnowflake(f, color) {
-                if (f.type === 'dot') {
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fillStyle = color;
-                    ctx.fill();
-                    return;
-                }
+                if (dEl) dEl.textContent = String(days);
+                if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+                if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+                if (sEl) sEl.textContent = String(secs).padStart(2, '0');
 
-                ctx.save();
-                ctx.translate(f.x, f.y);
-                ctx.rotate(f.rotation);
-                ctx.strokeStyle = color;
-                ctx.lineWidth = Math.max(0.85, f.r * 0.14);
-                ctx.lineCap = 'round';
-
-                const arm = f.r;
-                const branchPos = arm * 0.56;
-                const branchLen = arm * 0.34;
-                const angle = Math.PI / 4;
-
-                ctx.beginPath();
-                for (let i = 0; i < 6; i++) {
-                    const a = (Math.PI / 3) * i;
-                    const cosA = Math.cos(a);
-                    const sinA = Math.sin(a);
-
-                    // Ana kol
-                    ctx.moveTo(0, 0);
-                    ctx.lineTo(cosA * arm, sinA * arm);
-
-                    // Yan kristal dallari
-                    const bx = cosA * branchPos;
-                    const by = sinA * branchPos;
-                    ctx.moveTo(bx, by);
-                    ctx.lineTo(bx + Math.cos(a + angle) * branchLen, by + Math.sin(a + angle) * branchLen);
-                    ctx.moveTo(bx, by);
-                    ctx.lineTo(bx + Math.cos(a - angle) * branchLen, by + Math.sin(a - angle) * branchLen);
-                }
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            function renderHolidayLights() {
-                const container = document.getElementById('holiday-lights');
-                if (!container) return;
-                const colors = ['red', 'yellow', 'green', 'blue'];
-                const count = Math.max(8, Math.floor(window.innerWidth / 46));
-                if (container.childElementCount === count) return;
-
-                let html = '';
-                for (let i = 0; i < count; i++) {
-                    const c = colors[i % colors.length];
-                    html += `<div class="holiday-bulb-wrap"><div class="holiday-socket"></div><div class="holiday-bulb ${c}"></div></div>`;
-                }
-                container.innerHTML = html;
-            }
-
-            function resizeCanvas() {
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                const targetCount = getFlakeCount();
-                if (flakes.length < targetCount) {
-                    while (flakes.length < targetCount) flakes.push(createFlake(false));
-                } else if (flakes.length > targetCount) {
-                    flakes.length = targetCount;
-                }
-                renderHolidayLights();
+                setRingProgress(document.getElementById('yks-ring-days'), days / Math.max(365, days));
+                setRingProgress(document.getElementById('yks-ring-hours'), hours / 24);
+                setRingProgress(document.getElementById('yks-ring-mins'), mins / 60);
+                setRingProgress(document.getElementById('yks-ring-secs'), secs / 60);
             }
 
             function isHomeActive() {
@@ -8252,65 +8222,36 @@ function showSchoolManagementView() {
                 return getComputedStyle(homeEl).display !== 'none';
             }
 
-            function drawFrame() {
-                if (document.hidden || !isHomeActive()) {
-                    animId = null;
-                    return;
-                }
-
-                ctx.clearRect(0, 0, width, height);
-
-                for (let i = 0; i < flakes.length; i++) {
-                    const f = flakes[i];
-                    f.swayPhase += f.swaySpeed;
-                    f.x += f.speedX + Math.sin(f.swayPhase) * f.swayAmp;
-                    f.y += f.speedY;
-                    f.rotation += f.rotSpeed;
-
-                    if (f.y > height + 20) {
-                        flakes[i] = createFlake(true);
-                        continue;
-                    }
-                    if (f.x > width + 20) f.x = -20;
-                    else if (f.x < -20) f.x = width + 20;
-
-                    drawSnowflake(f, `rgba(255, 255, 255, ${f.alpha})`);
-                }
-
-                animId = requestAnimationFrame(drawFrame);
-            }
-
-            function syncSnowVisibility() {
+            function syncHomeWidgets() {
                 const active = isHomeActive();
-                canvas.style.display = active ? 'block' : 'none';
-                const lightsEl = document.getElementById('holiday-lights');
-                if (lightsEl) lightsEl.classList.toggle('active', active);
                 const feedbackFab = document.getElementById('feedback-fab');
                 if (feedbackFab) feedbackFab.classList.toggle('visible', active);
 
-                if (active && !document.hidden) {
-                    if (!animId) animId = requestAnimationFrame(drawFrame);
-                } else if (animId) {
-                    cancelAnimationFrame(animId);
-                    animId = null;
-                    ctx.clearRect(0, 0, width, height);
+                const yksEl = document.getElementById('yks-header-countdown');
+                if (yksEl) yksEl.classList.toggle('active', active);
+
+                if (active) {
+                    updateYksCountdown();
+                    if (!yksTimerId) {
+                        yksTimerId = setInterval(updateYksCountdown, 1000);
+                    }
+                } else if (yksTimerId) {
+                    clearInterval(yksTimerId);
+                    yksTimerId = null;
                 }
             }
 
-            window.addEventListener('resize', resizeCanvas, { passive: true });
-            window.addEventListener('hashchange', syncSnowVisibility);
-            document.addEventListener('visibilitychange', syncSnowVisibility);
+            window.addEventListener('hashchange', syncHomeWidgets);
 
             const homeEl = document.getElementById('selection-screen');
             if (homeEl && typeof MutationObserver !== 'undefined') {
-                new MutationObserver(syncSnowVisibility).observe(homeEl, {
+                new MutationObserver(syncHomeWidgets).observe(homeEl, {
                     attributes: true,
                     attributeFilter: ['style']
                 });
             }
 
-            resizeCanvas();
-            syncSnowVisibility();
+            syncHomeWidgets();
         })();
 
         // Ana Sayfa Hata / Oneri Bildir Modali Kontrolu
