@@ -3891,66 +3891,86 @@
             }
         }
 
-        // MEB Haber Cekilmesi - api.codetabs.com uzerinden
+        // MEB Haber Cekilmesi - Netlify durable CDN + 24 saat tarayici onbellegi
+        function parseMebNewsHtml(htmlContent) {
+            const baseUrl = 'https://ceylanpinarfenlisesi.meb.k12.tr';
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlContent, 'text/html');
+
+            const extractItems = (selectors) => {
+                const items = [];
+                const seen = new Set();
+                doc.querySelectorAll(selectors).forEach(a => {
+                    const rawHref = (a.getAttribute('href') || '').trim();
+                    if (!rawHref) return;
+
+                    let fullUrl = '';
+                    try {
+                        fullUrl = new URL(rawHref, baseUrl).toString();
+                    } catch (_) {
+                        return;
+                    }
+                    if (!fullUrl.includes('/icerikler/') || fullUrl.includes('/listele_')) return;
+
+                    const span = a.querySelector('span');
+                    const title = (span ? span.textContent : a.textContent).replace(/\s+/g, ' ').trim();
+                    const lowerTitle = title.toLocaleLowerCase('tr-TR');
+                    if (!title || lowerTitle.includes('devamı') || lowerTitle === 'tümü') return;
+                    if (seen.has(fullUrl)) return;
+
+                    seen.add(fullUrl);
+                    items.push({ title, url: fullUrl });
+                });
+                return items;
+            };
+
+            return {
+                news: extractItems('#haber_blok a, .haber_blok a, [id*="haber"] a'),
+                announcements: extractItems('#duyuru_blok a, .duyuru_blok a, [id*="duyuru"] a'),
+                slider: extractItems('#slider a, .slider a')
+            };
+        }
+
         function initNewsFetcher() {
-            const targetUrl = 'https://ceylanpinarfenlisesi.meb.k12.tr';
-            const proxyUrl = 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl);
+            if (window.location.protocol === 'file:') return;
 
-            fetch(proxyUrl)
+            const CACHE_KEY = 'meb_news_cache_v1';
+            const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+            try {
+                const cachedRaw = localStorage.getItem(CACHE_KEY);
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    if (cached && cached.ts && (Date.now() - cached.ts) < CACHE_TTL_MS) {
+                        if ((cached.news && cached.news.length > 0) || (cached.announcements && cached.announcements.length > 0)) {
+                            updateNewsColumns(cached.news || [], cached.announcements || [], cached.slider || []);
+                            return;
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            fetch('/.netlify/functions/meb-news')
                 .then(response => {
-                    if (response.ok) return response.text();
-                    throw new Error('Proxy yanit vermedi: ' + response.status);
+                    if (response.ok) return response.json();
+                    throw new Error('MEB haber servisi yanit vermedi: ' + response.status);
                 })
-                .then(htmlContent => {
-                    if (!htmlContent) throw new Error('Proxy bos icerik donurdu.');
-                    
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(htmlContent, 'text/html');
+                .then(payload => {
+                    const htmlContent = payload && payload.contents;
+                    if (!htmlContent) throw new Error('Bos MEB icerigi dondu.');
 
-                    // Parse news items
-                    const news = [];
-                    const newsAnchors = doc.querySelectorAll('#haber_blok a');
-                    newsAnchors.forEach(a => {
-                        const href = a.getAttribute('href');
-                        const title = a.textContent.trim();
-                        if (href && href.startsWith('/icerikler/') && !title.toLowerCase().includes('devamı')) {
-                            news.push({
-                                title: title,
-                                url: targetUrl + href
-                            });
-                        }
-                    });
-
-                    // Parse announcement items
-                    const announcements = [];
-                    const duyuruAnchors = doc.querySelectorAll('#duyuru_blok a');
-                    duyuruAnchors.forEach(a => {
-                        const href = a.getAttribute('href');
-                        const title = a.textContent.trim();
-                        if (href && href.startsWith('/icerikler/') && !title.toLowerCase().includes('devamı')) {
-                            announcements.push({
-                                title: title,
-                                url: targetUrl + href
-                            });
-                        }
-                    });
-
-                    // Parse slider featured items
-                    const slider = [];
-                    const sliderAnchors = doc.querySelectorAll('#slider a');
-                    sliderAnchors.forEach(a => {
-                        const href = a.getAttribute('href');
-                        const span = a.querySelector('span');
-                        const title = span ? span.textContent.trim() : a.textContent.trim();
-                        if (href && href.startsWith('/icerikler/')) {
-                            slider.push({
-                                title: title,
-                                url: targetUrl + href
-                            });
-                        }
-                    });
-
-                    updateNewsColumns(news, announcements, slider);
+                    const parsed = parseMebNewsHtml(htmlContent);
+                    if (parsed.news.length > 0 || parsed.announcements.length > 0 || parsed.slider.length > 0) {
+                        try {
+                            localStorage.setItem(CACHE_KEY, JSON.stringify({
+                                ts: Date.now(),
+                                news: parsed.news,
+                                announcements: parsed.announcements,
+                                slider: parsed.slider
+                            }));
+                        } catch (_) {}
+                        updateNewsColumns(parsed.news, parsed.announcements, parsed.slider);
+                    }
                 })
                 .catch(err => {
                     console.warn("Could not fetch live MEB news at runtime:", err);

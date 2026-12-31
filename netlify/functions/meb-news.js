@@ -8,13 +8,14 @@ exports.handler = async function(event, context) {
     const targetUrl = 'https://ceylanpinarfenlisesi.meb.k12.tr';
 
     try {
-        const html = await fetchPage(targetUrl);
+        const html = await fetchPage(targetUrl, 5);
         return {
             statusCode: 200,
             headers: {
-                'Content-Type': 'application/json',
+                'Content-Type': 'application/json; charset=utf-8',
                 'Access-Control-Allow-Origin': '*',
-                'Cache-Control': 'public, max-age=1800' // 30 dakika cache
+                'Cache-Control': 'public, max-age=3600',
+                'Netlify-CDN-Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=3600, durable'
             },
             body: JSON.stringify({ contents: html })
         };
@@ -22,15 +23,16 @@ exports.handler = async function(event, context) {
         return {
             statusCode: 500,
             headers: {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*'
+                'Content-Type': 'application/json; charset=utf-8',
+                'Access-Control-Allow-Origin': '*',
+                'Cache-Control': 'no-store'
             },
             body: JSON.stringify({ error: error.message })
         };
     }
 };
 
-function fetchPage(url) {
+function fetchPage(url, redirectsLeft = 5) {
     return new Promise((resolve, reject) => {
         const req = https.get(url, {
             headers: {
@@ -41,9 +43,15 @@ function fetchPage(url) {
             },
             timeout: 8000
         }, (response) => {
-            // Yonlendirme varsa takip et
+            // Yonlendirme varsa (goreli veya tam URL) takip et
             if (response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {
-                fetchPage(response.headers.location).then(resolve).catch(reject);
+                response.resume();
+                if (redirectsLeft <= 0) {
+                    reject(new Error('Cok fazla yonlendirme'));
+                    return;
+                }
+                const nextUrl = new URL(response.headers.location, url).toString();
+                fetchPage(nextUrl, redirectsLeft - 1).then(resolve).catch(reject);
                 return;
             }
 
